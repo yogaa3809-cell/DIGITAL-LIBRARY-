@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perpustakaan — Daftar Buku</title>
+  <style>
+    :root{
+      --bg1:#ffe8e8;
+      --bg2:#e8f0ff;
+      --bg3:#e8fff3;
+      --card:#ffffff;
+      --accent:#ff6b6b;
+      --accent2:#4c6ef5;
+      --muted:#64748b;
+    }
+    html,body{
+      height:100%;margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+      background-size: 300% 300%;
+      animation: gradientFlow 10s ease infinite;
+    }
+    @keyframes gradientFlow {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    body{color:#0f172a;padding:32px;}
+
+    .container{
+      max-width:900px;margin:0 auto;
+      background: var(--card);
+      padding:32px;
+      border-radius:22px;
+      box-shadow:0 4px 25px rgba(0,0,0,0.12);
+      border:3px solid #ffe1e1;
+    }
+    header{text-align:center;margin-bottom:28px;}
+    h1{font-size:32px;margin:0 0 6px;color:var(--accent2);}
+    p.lead{margin:0;color:var(--muted);}
+
+    /* Gaya untuk input pencarian */
+    .search-container {
+      margin-bottom: 20px;
+    }
+    #searchInput {
+      width: 100%;
+      max-width: 400px;
+      padding: 12px 16px;
+      border: 2px solid var(--accent2);
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    #searchInput:focus {
+      border-color: var(--accent);
+    }
+
+    .book-list{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+    }
+    .book{
+      background:var(--card);
+      padding:18px 20px;
+      border-radius:16px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.05);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-left:6px solid var(--accent2);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .book:hover{
+      transform:translateY(-4px);
+      box-shadow:0 6px 14px rgba(0,0,0,0.1);
+    }
+    .meta{display:flex;flex-direction:column;}
+    .title{font-weight:700;font-size:17px;color:var(--accent);}    
+    .info{font-size:13px;color:var(--muted);margin-top:4px;}
+
+    .badge{
+      background: linear-gradient(90deg,var(--accent),var(--accent2));
+      color:#fff;padding:8px 16px;
+      border-radius:999px;font-size:12px;font-weight:600;
+      letter-spacing:0.2px;
+      box-shadow:0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    @media (max-width:600px){
+      .book{flex-direction:column;align-items:flex-start;gap:10px;}
+      .badge{align-self:flex-end;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daftar Buku</h1>
+      <p class="lead">Halaman awal perpustakaan — hanya daftar buku.</p>
+      <!-- Input pencarian ditambahkan di sini -->
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Cari buku berdasarkan judul, penulis...">
+      </div>
+    </header>
+
+    <main>
+      <section class="book-list" aria-label="Daftar buku">
+
+        <article class="book">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAJx1t6Lipqt8Lfn7AI74UDCTQX0VF9vjmYg&s" alt="Cover Belajar Pemrograman Web" style="width:70px;height:auto;border-radius:8px;margin-right:14px;">
+          <div class="meta" style="flex:1;">
+            <div class="title">Belajar Pemrograman Web</div>
+            <div class="info">Penulis: Agus Santoso • Tahun: 2021 • ISBN: 978-602-1234-56-7</div>
+          </div>
+          <a href="buku1.html" class="badge" style="text-decoration:none;">Baca</a>
+        </article>
+
+        <article class="book">
+          <img src="https://indoliterasi.com/wp-content/uploads/2018/08/buku-sejarah-nusantara-indoliterasi.jpg" alt="Cover Sejarah Nusantara" style="width:70px;height:auto;border-radius:8px;margin-right:14px;">
+          <div class="meta" style="flex:1;">
+            <div class="title">Sejarah Nusantara</div>
+            <div class="info">Penulis: R. Kartini • Tahun: 2018 • ISBN: 978-602-9876-54-3</div>
+          </div>
+          <a href="buku2.html" class="badge" style="text-decoration:none;">Baca</a>
+        </article>
+
+        <article class="book">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKCfKk4XWAU1HzlBdrRnQRSn4FG3Esn0p_HQ&s" alt="Cover Matematika untuk Pemula" style="width:70px;height:auto;border-radius:8px;margin-right:14px;">
+          <div class="meta" style="flex:1;">
+            <div class="title">Matematika untuk Pemula</div>
+            <div class="info">Penulis: Lina Hartati • Tahun: 2015 • ISBN: 978-602-3344-11-0</div>
+          </div>
+          <a href="buku3.html" class="badge" style="text-decoration:none;">Baca</a>
+        </article>
+
+        <article class="book">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHt2hz9T9bdQW4GvplqWR1k5YjY807BR3aMg&s" alt="Cover Fisika Dasar" style="width:70px;height:auto;border-radius:8px;margin-right:14px;">
+          <div class="meta" style="flex:1;">
+            <div class="title">Fisika Dasar</div>
+            <div class="info">Penulis: Budi Hartono • Tahun: 2019 • ISBN: 978-602-9988-22-4</div>
+          </div>
+          <a href="buku4.html" class="badge" style="text-decoration:none;">Baca</a>
+        </article>
+
+        <article class="book">
+          <img src="https://img.pikbest.com/templates/20241001/english-book-for-children-cover-design_10918182.jpg!f305cw" alt="Cover Bahasa Inggris Modern" style="width:70px;height:auto;border-radius:8px;margin-right:14px;">
+          <div class="meta" style="flex:1;">
+            <div class="title">Bahasa Inggris Modern</div>
+            <div class="info">Penulis: Siti Marlina • Tahun: 2020 • ISBN: 978-602-2221-44-3</div>
+          </div>
+          <a href="buku5.html" class="badge" style="text-decoration:none;">Baca</a>
+        </article>
+
+        <article class="book">
+          <img src="https://www.oreilly.com/covers/urn:orm:book:9781838551216/400w/" alt="Cover Pemrograman Python Lanjutan" style="width:70px;height:auto;border-radius:8px;margin-right:14px;">
+          <div class="meta" style="flex:1;">
+            <div class="title">Pemrograman Python Lanjutan</div>
+            <div class="info">Penulis: Dimas Pratama • Tahun: 2022 • ISBN: 978-602-6789-55-2</div>
+          </div>
+          <a href="buku6.html" class="badge" style="text-decoration:none;">Baca</a>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Script JavaScript untuk pencarian -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.getElementById('searchInput');
+      const books = document.querySelectorAll('.book');
+
+      searchInput.addEventListener('input', function() {
+        const query = searchInput.value.toLowerCase();
+        books.forEach(book => {
+          const title = book.querySelector('.title').textContent.toLowerCase();
+          const info = book.querySelector('.info').textContent.toLowerCase();
+          if (title.includes(query) || info.includes(query)) {
+            book.style.display = 'flex'; // Tampilkan jika cocok
+          } else {
+            book.style.display = 'none'; // Sembunyikan jika tidak cocok
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
